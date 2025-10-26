@@ -1,0 +1,107 @@
+syntax = "proto3";
+
+package grpcbin;
+
+// Service definition for CRUD operations
+service CRUDService {
+  // Create a new resource
+  rpc Create (CreateRequest) returns (CreateResponse);
+  
+  // Read a resource by ID
+  rpc Read (ReadRequest) returns (ReadResponse);
+  
+  // Update an existing resource
+  rpc Update (UpdateRequest) returns (UpdateResponse);
+  
+  // Delete a resource by ID
+  rpc Delete (DeleteRequest) returns (DeleteResponse);
+  
+  // List all resources
+  rpc List (ListRequest) returns (ListResponse);
+}
+
+// Message definitions for Create operation
+message CreateRequest {
+  string name = 1;
+  string description = 2;
+  map<string, string> metadata = 3;
+}
+
+message CreateResponse {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> metadata = 4;
+  string created_at = 5;
+  bool success = 6;
+  string message = 7;
+}
+
+// Message definitions for Read operation
+message ReadRequest {
+  string id = 1;
+}
+
+message ReadResponse {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> metadata = 4;
+  string created_at = 5;
+  string updated_at = 6;
+  bool success = 7;
+  string message = 8;
+}
+
+// Message definitions for Update operation
+message UpdateRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> metadata = 4;
+}
+
+message UpdateResponse {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> metadata = 4;
+  string updated_at = 5;
+  bool success = 6;
+  string message = 7;
+}
+
+// Message definitions for Delete operation
+message DeleteRequest {
+  string id = 1;
+}
+
+message DeleteResponse {
+  string id = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Message definitions for List operation
+message ListRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message Resource {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  map<string, string> metadata = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+message ListResponse {
+  repeated Resource resources = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+  bool success = 5;
+  string message = 6;
+}
